@@ -1,26 +1,38 @@
-from src.llm import generate_answer
+from src.rag import conventional_rag
 
-question = "What is the annual scholarship amount?"
 
-# Synthetic test evidence
-evidence = [
-    {
-        "chunk_id": "chunk_001",
-        "document_id": "policy_001",
-        "title": "Scholarship Policy",
-        "page": 12,
-        "text": "The annual scholarship amount is ₹25,000."
-    },
-    {
-        "chunk_id": "chunk_002",
-        "document_id": "handbook_001",
-        "title": "Student Handbook",
-        "page": 18,
-        "text": "Eligible students receive ₹25,000 annually."
-    }
-]
+query = input("Enter your question: ")
 
-answer = generate_answer(question, evidence)
+result = conventional_rag(query)
 
-print("\nQuestion:", question)
-print("\nAnswer:", answer)
+
+print("\n========== CONVENTIONAL RAG ==========")
+
+print("\nQuestion:", result["question"])
+
+print("\nAnswer:")
+print(result["answer"])
+
+
+print("\n========== RETRIEVED EVIDENCE ==========")
+
+for doc in result["retrieved_evidence"]:
+
+    print("\nDocument ID:", doc["document_id"])
+    print("Source:", doc["source"])
+    print("Page:", doc["page"])
+    print("Chunk ID:", doc["chunk_id"])
+    print("Text:", doc["text"])
+    print("SHA-256:", doc["sha256"])
+
+    print(
+        "Similarity:",
+        round(doc["similarity_score"], 3)
+    )
+
+
+print("\n========== PERFORMANCE ==========")
+
+print("Latency:", result["latency_ms"], "ms")
+print("Retrieval attempts:", result["retrieval_attempts"])
+print("Status:", result["status"])
