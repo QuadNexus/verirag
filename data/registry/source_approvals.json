@@ -2,79 +2,79 @@
   "DOC001": {
     "filename": "1672032313.pdf",
     "sha256": "4ee1c4627e902d59e564fef5741ba35676460b6bebfe9b76872969935e7e036e",
-    "source_url": "",
-    "approved": false
+    "source_url": "https://www.minorityaffairs.gov.in/WriteReadData/RTF1984/1672032313.pdf",
+    "approved": true
   },
   "DOC002": {
     "filename": "AICTE_2010_G.pdf",
     "sha256": "1e493333bc25f9adf9192624a0f92104845f5c5e3b3a00e1ec52af5302a4b10f",
-    "source_url": "",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
     "approved": false
   },
   "DOC003": {
     "filename": "Annual Report 18-19.pdf",
     "sha256": "e5e787d65c00da46267e7bc4ddc6f21887e7548582bfb13675a753660d2916e7",
-    "source_url": "",
-    "approved": false
+    "source_url": "https://www.aicte.gov.in/sites/default/files/Annual%20Report%2018-19.pdf",
+    "approved": true
   },
   "DOC004": {
     "filename": "FAQ_DOHE_CSSS.pdf",
     "sha256": "6f45193573e170b603e05d76ac671f8c0a2d299b4a46e8dc841cfab7761ac4eb",
-    "source_url": "",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf",
     "approved": false
   },
   "DOC005": {
     "filename": "FellowshipInstituteOnboardingManualv1.0.pdf",
     "sha256": "c0c80614b41117658bfd1cc795ca1a5e84c36d3ce9e8b95c73b16a1de3528a3d",
-    "source_url": "",
+    "source_url": "https://scholarships.gov.in/public/FAQ/FellowshipInstituteOnboardingManualv1.0.pdf",
     "approved": false
   },
   "DOC006": {
     "filename": "Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf",
     "sha256": "f27d78ed021e88d910ae2aca039092aacf9e054769e8140f8e8a4b39ec206a47",
-    "source_url": "",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf",
     "approved": false
   },
   "DOC007": {
     "filename": "PG scheme guidelines (2023-24).pdf",
     "sha256": "206216e2b23eeeb9b3245cf6f4ccfed8e603deb51e916cb4cceb41ac734c638f",
-    "source_url": "",
-    "approved": false
+    "source_url": "https://aicte.gov.in/sites/default/files/stdc/PG%20scheme%20guidelines%20(2023-24).pdf",
+    "approved": true
   },
   "DOC008": {
     "filename": "Policy_Guidelines.pdf",
     "sha256": "d96afa6aa9b5d77aee296e73e68f062593ad73c986ceda2292831fe4ad2fa9b2",
-    "source_url": "",
-    "approved": false
+    "source_url": "https://a2ascholarships.iccr.gov.in/assets/site/docs/Policy_Guidelines.pdf",
+    "approved": true
   },
   "DOC009": {
     "filename": "Postmatric_SC.pdf",
     "sha256": "cf73697baff4d7ebaf5919363296479b501ea9efc146a27de50623a9472cfa57",
-    "source_url": "",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/Postmatric_SC.pdf",
     "approved": false
   },
   "DOC010": {
     "filename": "Saksham Scheme Guidelines.pdf",
     "sha256": "206917c3cf1139a2de747a63a866d65c9fc25f65a12e18ededac4faddefc5276",
-    "source_url": "",
-    "approved": false
+    "source_url": "https://www.aicte.gov.in/sites/default/files/Saksham%20Scheme%20Guidelines.pdf",
+    "approved": true
   },
   "DOC011": {
     "filename": "SHEFAQs.pdf",
     "sha256": "f348aa755ab381011a869434a9973eff7aa9a358c1d96eeeaf4e589c9a5e3c71",
-    "source_url": "",
-    "approved": false
+    "source_url": "https://www.online-inspire.gov.in/Content/SHEFAQs.pdf",
+    "approved": true
   },
   "DOC012": {
     "filename": "SHEPostofferImplementationGuidelines2024.pdf",
     "sha256": "395ad76f466bb5ad2a90f187e49ff60c260ab957c7a039b73b9b37f3120369f3",
-    "source_url": "",
-    "approved": false
+    "source_url": "https://www.online-inspire.gov.in/Content/SHEPostofferImplementationGuidelines2024.pdf",
+    "approved": true
   },
   "DOC013": {
     "filename": "training_of_users_nsp.pdf",
     "sha256": "ba3433b5c4ad597b8e6bf0dc37866d8f05606d96f56af6ec864ad54907440cf8",
-    "source_url": "",
+    "source_url": "https://scholarships.gov.in/public/FAQ/training_of_users_nsp.pdf",
     "approved": false
   }
 }

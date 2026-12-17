@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "status": "PENDING_APPROVAL",
+  "status": "PARTIAL",
   "documents": [
     {
       "document_id": "DOC001",
       "filename": "1672032313.pdf",
       "source": "1672032313.pdf",
-      "source_url": null,
+      "source_url": "https://www.minorityaffairs.gov.in/WriteReadData/RTF1984/1672032313.pdf",
       "path": "data/clean/1672032313.pdf",
       "sha256": "4ee1c4627e902d59e564fef5741ba35676460b6bebfe9b76872969935e7e036e",
       "page_count": 5,
       "chunk_count": 5,
       "normalization": "whitespace_collapse_strip_v1",
-      "approved": false,
-      "trust_score": 0.0
+      "approved": true,
+      "trust_score": 1.0
     },
     {
       "document_id": "DOC002",
@@ -32,14 +32,14 @@
       "document_id": "DOC003",
       "filename": "Annual Report 18-19.pdf",
       "source": "Annual Report 18-19.pdf",
-      "source_url": null,
+      "source_url": "https://www.aicte.gov.in/sites/default/files/Annual%20Report%2018-19.pdf",
       "path": "data/clean/Annual Report 18-19.pdf",
       "sha256": "e5e787d65c00da46267e7bc4ddc6f21887e7548582bfb13675a753660d2916e7",
       "page_count": 338,
       "chunk_count": 363,
       "normalization": "whitespace_collapse_strip_v1",
-      "approved": false,
-      "trust_score": 0.0
+      "approved": true,
+      "trust_score": 1.0
     },
     {
       "document_id": "DOC004",
@@ -84,27 +84,27 @@
       "document_id": "DOC007",
       "filename": "PG scheme guidelines (2023-24).pdf",
       "source": "PG scheme guidelines (2023-24).pdf",
-      "source_url": null,
+      "source_url": "https://aicte.gov.in/sites/default/files/stdc/PG%20scheme%20guidelines%20(2023-24).pdf",
       "path": "data/clean/PG scheme guidelines (2023-24).pdf",
       "sha256": "206216e2b23eeeb9b3245cf6f4ccfed8e603deb51e916cb4cceb41ac734c638f",
       "page_count": 4,
       "chunk_count": 5,
       "normalization": "whitespace_collapse_strip_v1",
-      "approved": false,
-      "trust_score": 0.0
+      "approved": true,
+      "trust_score": 1.0
     },
     {
       "document_id": "DOC008",
       "filename": "Policy_Guidelines.pdf",
       "source": "Policy_Guidelines.pdf",
-      "source_url": null,
+      "source_url": "https://a2ascholarships.iccr.gov.in/assets/site/docs/Policy_Guidelines.pdf",
       "path": "data/clean/Policy_Guidelines.pdf",
       "sha256": "d96afa6aa9b5d77aee296e73e68f062593ad73c986ceda2292831fe4ad2fa9b2",
       "page_count": 17,
       "chunk_count": 21,
       "normalization": "whitespace_collapse_strip_v1",
-      "approved": false,
-      "trust_score": 0.0
+      "approved": true,
+      "trust_score": 1.0
     },
     {
       "document_id": "DOC009",
@@ -123,40 +123,40 @@
       "document_id": "DOC010",
       "filename": "Saksham Scheme Guidelines.pdf",
       "source": "Saksham Scheme Guidelines.pdf",
-      "source_url": null,
+      "source_url": "https://www.aicte.gov.in/sites/default/files/Saksham%20Scheme%20Guidelines.pdf",
       "path": "data/clean/Saksham Scheme Guidelines.pdf",
       "sha256": "206917c3cf1139a2de747a63a866d65c9fc25f65a12e18ededac4faddefc5276",
       "page_count": 2,
       "chunk_count": 2,
       "normalization": "whitespace_collapse_strip_v1",
-      "approved": false,
-      "trust_score": 0.0
+      "approved": true,
+      "trust_score": 1.0
     },
     {
       "document_id": "DOC011",
       "filename": "SHEFAQs.pdf",
       "source": "SHEFAQs.pdf",
-      "source_url": null,
+      "source_url": "https://www.online-inspire.gov.in/Content/SHEFAQs.pdf",
       "path": "data/clean/SHEFAQs.pdf",
       "sha256": "f348aa755ab381011a869434a9973eff7aa9a358c1d96eeeaf4e589c9a5e3c71",
       "page_count": 7,
       "chunk_count": 9,
       "normalization": "whitespace_collapse_strip_v1",
-      "approved": false,
-      "trust_score": 0.0
+      "approved": true,
+      "trust_score": 1.0
     },
     {
       "document_id": "DOC012",
       "filename": "SHEPostofferImplementationGuidelines2024.pdf",
       "source": "SHEPostofferImplementationGuidelines2024.pdf",
-      "source_url": null,
+      "source_url": "https://www.online-inspire.gov.in/Content/SHEPostofferImplementationGuidelines2024.pdf",
       "path": "data/clean/SHEPostofferImplementationGuidelines2024.pdf",
       "sha256": "395ad76f466bb5ad2a90f187e49ff60c260ab957c7a039b73b9b37f3120369f3",
       "page_count": 7,
       "chunk_count": 8,
       "normalization": "whitespace_collapse_strip_v1",
-      "approved": false,
-      "trust_score": 0.0
+      "approved": true,
+      "trust_score": 1.0
     },
     {
       "document_id": "DOC013",
