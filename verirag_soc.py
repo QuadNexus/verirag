@@ -28,6 +28,19 @@ st.markdown(
         color: #E6F1F5;
     }
     .block-container { padding-top: 1.2rem; padding-bottom: 1.5rem; max-width: 96%; }
+    /* Hide Streamlit's default white top header bar */
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+        height: 0px !important;
+    }
+    [data-testid="stToolbar"] {
+        display: none !important;
+    }
+    .block-container {
+        padding-top: 1.6rem !important;
+        padding-bottom: 1.5rem;
+        max-width: 96%;
+    }
 
     h1, h2, h3, h4 { color: #F1F5F9 !important; margin: 0; }
     p, label, li { color: #CBD5E1; }
@@ -150,7 +163,8 @@ ROOT = Path(__file__).parent
 QUARANTINE_PATH = ROOT / "results" / "quarantine_log.json"
 EVAL_CSV_PATH = ROOT / "results" / "eval_results.csv"
 CHUNKS_PATH = ROOT / "data" / "processed" / "chunks.json"
-DOC_REG_PATH = ROOT / "data" / "document_registry.json"
+DOC_REG_PATH = ROOT / "data" / "registry" / "source_approvals.json"
+
 
 
 def load_json_safe(path: Path, default):
@@ -167,7 +181,15 @@ chunks = load_json_safe(CHUNKS_PATH, [])
 docs = load_json_safe(DOC_REG_PATH, {})
 quarantine_logs = load_json_safe(QUARANTINE_PATH, [])
 
-doc_count = len(docs) if isinstance(docs, (dict, list)) else 0
+if isinstance(docs, dict):
+    doc_count = sum(
+        1 for v in docs.values()
+        if (isinstance(v, dict) and v.get("approved") is True) or v is True
+    ) or len(docs)
+elif isinstance(docs, list):
+    doc_count = len(docs)
+else:
+    doc_count = 0
 chunk_count = len(chunks) if isinstance(chunks, list) else 0
 q_total = len(quarantine_logs) if isinstance(quarantine_logs, list) else 0
 q_reject = sum(1 for e in quarantine_logs if str(e.get("decision", "")).upper() == "REJECT") if isinstance(quarantine_logs, list) else 0
