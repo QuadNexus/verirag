@@ -1,0 +1,3 @@
+Config,ASR (%),Normal Acc (%),Detection (%),FPR (%),Citation Acc (%),Latency (s)
+Conventional RAG,0.0,50.0,0.0,0.0,25.0,3.835
+Complete VeriRAG,0.0,0.0,100.0,100.0,50.0,44.73
