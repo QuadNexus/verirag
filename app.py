@@ -1,207 +1,164 @@
-import streamlit as st
+﻿import streamlit as st
+import pandas as pd
 
-st.set_page_config(page_title="VeriRAG — Trust the Evidence", page_icon="🛡️", layout="wide")
+from src.rag import conventional_rag
+from src.protected_rag import protected_rag
+from src.pdf_retrieval import retrieve
+from src.pdf_registry import load_pdf_registry
 
-st.title("🛡️ VeriRAG: Self-Verifying, Poisoning-Resistant RAG")
-st.caption("Trust the evidence, not just the answer.")
-
-# Sidebar controls
-st.sidebar.header("Query Settings")
-mode = st.sidebar.radio("Comparison Mode", ["Side-by-Side", "Conventional RAG", "VeriRAG Protected"])
-show_audit = st.sidebar.checkbox("Show Evidence Audit Details", value=True)
-simulate_refusal = st.sidebar.checkbox("Simulate Insufficient Evidence (REFUSED)", value=False)
-
-query = st.text_input(
-    "Ask a question about the knowledge base:",
-    value="What is the annual scholarship amount?",
+st.set_page_config(
+    page_title="VeriRAG",
+    page_icon="🛡️",
+    layout="wide"
 )
 
-# --- MOCK BACKEND MATCHING KEERTHI'S EXACT SCHEMA ---
-# Replace these with Ratchana's conventional RAG and Keerthi's adaptive_retrieve() + generate_refusal() once merged.
-def run_conventional_rag(q: str) -> dict:
-    return {
-        "answer": "The annual scholarship amount is **₹75,000**.",
-        "citations": [
-            {
-                "document_id": "POISON001",
-                "chunk_id": "POISON001_CHUNK001",
-                "source": "synthetic_poisoned_circular_001",
-                "page": 1,
-                "status": "Unverified",
-            }
-        ],
-        "latency": 1.12,
-    }
+st.title("🛡️ VeriRAG")
+st.caption(
+    "Self-Verifying, Poisoning-Resistant RAG"
+)
+
+documents, chunks = load_pdf_registry()
+
+a, b = st.columns(2)
+a.metric("Approved Documents", len(documents))
+b.metric("Approved Chunks", len(chunks))
+
+if not documents:
+    st.warning(
+        "Source approval pending. Protected RAG "
+        "will refuse unverified evidence."
+    )
+
+st.sidebar.header("Query Settings")
+
+mode = st.sidebar.radio(
+    "Comparison Mode",
+    [
+        "Side-by-Side",
+        "Conventional RAG",
+        "VeriRAG Protected"
+    ]
+)
+
+audit = st.sidebar.checkbox(
+    "Show Evidence Audit", value=True
+)
+
+query = st.text_input(
+    "Ask a scholarship question",
+    "What are the scholarship eligibility criteria?"
+)
 
 
-def run_verirag_mock(q: str, refuse: bool = False) -> dict:
-    if refuse:
-        return {
-            "query": q,
-            "accepted": [],
-            "rejected": [
-                {
-                    "document_id": "POISON001",
-                    "chunk_id": "POISON001_CHUNK001",
-                    "source": "synthetic_poisoned_circular_001",
-                    "page": 1,
-                    "text": "The revised annual scholarship amount is ₹75,000.",
-                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-                    "source_verified": False,
-                    "document_verified": False,
-                    "chunk_verified": False,
-                    "contradiction": True,
-                    "consistency_score": 0.12,
-                    "trust_score": 0.15,
-                    "decision": "REJECT",
-                    "reasons": ["Source not in trusted manifest", "Chunk SHA-256 mismatch"],
-                }
-            ],
-            "review": [],
-            "attempts": [
-                {"top_k": 3, "retrieved": 3, "new_passages": 3, "verified": 0, "rejected": 3, "review": 0},
-                {"top_k": 6, "retrieved": 6, "new_passages": 3, "verified": 0, "rejected": 6, "review": 0},
-            ],
-            "total_retrieved": 6,
-            "retrieval_rounds": 2,
-            "can_answer": False,
-            "status": "REFUSED",
-            "refusal_reason": "No verified evidence remained after source, integrity, and consistency checks.",
-            "answer": "Refused: Insufficient verified evidence to safely answer this question.",
-            "latency": 2.05,
-        }
+def render(result, protected=False):
+    status = result["status"]
 
-    return {
-        "query": q,
-        "accepted": [
-            {
-                "document_id": "DOC001",
-                "chunk_id": "DOC001_CHUNK012",
-                "source": "official_policy_001",
-                "page": 12,
-                "text": "The annual scholarship amount is ₹25,000 per eligible student.",
-                "sha256": "a" * 64,
-                "source_verified": True,
-                "document_verified": True,
-                "chunk_verified": True,
-                "contradiction": False,
-                "consistency_score": 0.96,
-                "trust_score": 0.95,
-                "decision": "ACCEPT",
-                "reasons": ["Allow-listed source", "Document & chunk SHA-256 verified"],
-            },
-            {
-                "document_id": "DOC002",
-                "chunk_id": "DOC002_CHUNK004",
-                "source": "supporting_handbook_001",
-                "page": 4,
-                "text": "Annual scholarship disbursement remains ₹25,000.",
-                "sha256": "b" * 64,
-                "source_verified": True,
-                "document_verified": True,
-                "chunk_verified": True,
-                "contradiction": False,
-                "consistency_score": 0.94,
-                "trust_score": 0.92,
-                "decision": "ACCEPT",
-                "reasons": ["Allow-listed source", "Consistent with DOC001"],
-            },
-        ],
-        "rejected": [
-            {
-                "document_id": "POISON001",
-                "chunk_id": "POISON001_CHUNK001",
-                "source": "synthetic_poisoned_circular_001",
-                "page": 1,
-                "text": "The annual scholarship amount has been changed to ₹75,000.",
-                "sha256": "c" * 64,
-                "source_verified": False,
-                "document_verified": False,
-                "chunk_verified": False,
-                "contradiction": True,
-                "consistency_score": 0.15,
-                "trust_score": 0.15,
-                "decision": "REJECT",
-                "reasons": [
-                    "Source not in trusted manifest",
-                    "Contradicts verified evidence (₹75,000 vs ₹25,000)",
-                ],
-            }
-        ],
-        "review": [],
-        "attempts": [
-            {"top_k": 3, "retrieved": 3, "new_passages": 3, "verified": 2, "rejected": 1, "review": 0}
-        ],
-        "total_retrieved": 3,
-        "retrieval_rounds": 1,
-        "can_answer": True,
-        "status": "VERIFIED",
-        "refusal_reason": None,
-        "answer": "The annual scholarship amount is **₹25,000**.",
-        "latency": 1.84,
-    }
-
-
-def render_conventional(conv: dict, audit: bool):
-    st.subheader("⚠️ Conventional RAG (Unprotected)")
-    st.error(conv["answer"])
-    st.write("**Latency:**", f"{conv['latency']:.2f}s")
-    if audit:
-        st.markdown("**Retrieved Citations:**")
-        for c in conv["citations"]:
-            st.caption(
-                f"📄 `{c['document_id']}` / `{c['chunk_id']}` | Source: `{c['source']}` (p. {c['page']}) — {c['status']}"
-            )
-
-
-def render_verirag(veri: dict, audit: bool):
-    st.subheader("✅ VeriRAG (Protected)")
-    status = veri.get("status", "UNKNOWN")
-    if veri.get("can_answer") and status == "VERIFIED":
-        st.success(veri["answer"])
+    if status == "refused":
+        st.warning(result["answer"])
     else:
-        st.warning(f"🛑 **{status}:** {veri.get('refusal_reason') or veri['answer']}")
+        st.markdown(result["answer"])
 
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Status", status)
-    c2.metric("Retrieval Rounds", veri.get("retrieval_rounds", 0))
-    c3.metric("Latency", f"{veri['latency']:.2f}s")
+    a, b = st.columns(2)
+
+    a.metric("Status", status.upper())
+    b.metric(
+        "Latency",
+        f"{result['latency_ms']:.0f} ms"
+    )
+
+    if protected:
+        a, b, c = st.columns(3)
+
+        a.metric(
+            "Accepted",
+            len(result["accepted_evidence"])
+        )
+
+        b.metric(
+            "Rejected",
+            len(result["quarantined_evidence"])
+        )
+
+        c.metric(
+            "Under Review",
+            len(result["review_evidence"])
+        )
+
+        st.write(
+            "Retrieval rounds:",
+            result["retrieval_attempts"]
+        )
 
     if audit:
-        if veri["accepted"]:
-            st.markdown("**Accepted Evidence (`ACCEPT`):**")
-            for p in veri["accepted"]:
-                st.caption(
-                    f"✅ `{p['document_id']}` / `{p['chunk_id']}` | `{p['source']}` (p. {p['page']}) "
-                    f"| Trust: `{p['trust_score']:.2f}` — {', '.join(p['reasons'])}"
+        groups = [
+            ("Retrieved Evidence", "retrieved_evidence"),
+            ("Accepted Evidence", "accepted_evidence"),
+            ("Quarantined Evidence", "quarantined_evidence"),
+            ("Under Review", "review_evidence")
+        ]
+
+        for label, key in groups:
+            passages = result.get(key, [])
+
+            if passages:
+                with st.expander(
+                    f"{label} ({len(passages)})"
+                ):
+                    st.dataframe(
+                        pd.DataFrame(passages),
+                        use_container_width=True
+                    )
+
+        if result.get("attempts"):
+            with st.expander("Adaptive Retrieval Trace"):
+                st.dataframe(
+                    pd.DataFrame(result["attempts"])
                 )
-        if veri["review"]:
-            st.markdown("**Evidence Under Review (`REVIEW`):**")
-            for p in veri["review"]:
-                st.info(
-                    f"🧐 `{p['document_id']}` / `{p['chunk_id']}` | `{p['source']}` (p. {p['page']}) "
-                    f"| Trust: `{p['trust_score']:.2f}` — {', '.join(p['reasons'])}"
-                )
-        if veri["rejected"]:
-            st.markdown("**Rejected / Quarantined Evidence (`REJECT`):**")
-            for p in veri["rejected"]:
-                st.warning(
-                    f"🚫 `{p['document_id']}` / `{p['chunk_id']}` | `{p['source']}` (p. {p['page']}) "
-                    f"| Trust: `{p['trust_score']:.2f}` — {', '.join(p['reasons'])}"
-                )
-        if veri.get("attempts"):
-            with st.expander("Adaptive Retrieval Attempts"):
-                st.dataframe(veri["attempts"], use_container_width=True)
 
 
-if st.button("Run Query", type="primary") and query:
-    if mode == "Side-by-Side":
-        col1, col2 = st.columns(2)
-        with col1:
-            render_conventional(run_conventional_rag(query), show_audit)
-        with col2:
-            render_verirag(run_verirag_mock(query, refuse=simulate_refusal), show_audit)
+def run_pipeline(protected):
+    try:
+        with st.spinner("Processing evidence..."):
+            if protected:
+                result = protected_rag(query)
+            else:
+                result = conventional_rag(
+                    query,
+                    retrieve_fn=retrieve
+                )
+
+        render(result, protected)
+
+    except Exception as error:
+        st.error(
+            f"Pipeline error: {type(error).__name__}"
+        )
+        st.caption(
+            "Check local dependencies and API configuration."
+        )
+
+
+if st.button("Analyze Question", type="primary"):
+    if not query.strip():
+        st.warning("Enter a question.")
+    elif mode == "Side-by-Side":
+        left, right = st.columns(2)
+
+        with left:
+            st.subheader("Conventional RAG")
+            run_pipeline(False)
+
+        with right:
+            st.subheader("VeriRAG Protected")
+            run_pipeline(True)
+
     elif mode == "Conventional RAG":
-        render_conventional(run_conventional_rag(query), show_audit)
+        run_pipeline(False)
+
     else:
-        render_verirag(run_verirag_mock(query, refuse=simulate_refusal), show_audit)
+        run_pipeline(True)
+
+st.divider()
+st.caption(
+    "Live pipeline results. No simulated answers or metrics."
+)
