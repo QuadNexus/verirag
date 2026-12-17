@@ -18,21 +18,49 @@ query = st.text_input(
 
 # --- MOCK BACKEND MATCHING KEERTHI'S EXACT SCHEMA ---
 # Replace these with Ratchana's conventional RAG and Keerthi's adaptive_retrieve() + generate_refusal() once merged.
+import time
+
 def run_conventional_rag(q: str) -> dict:
-    return {
-        "answer": "The annual scholarship amount is **₹75,000**.",
-        "citations": [
+    try:
+        from src.rag import conventional_rag
+
+        start = time.perf_counter()
+        raw = conventional_rag(q)
+        elapsed = time.perf_counter() - start
+
+        # Format citations to match app.py's render_conventional()
+        raw_evidence = raw.get("evidence") or raw.get("retrieved_evidence") or []
+        citations = [
             {
-                "document_id": "POISON001",
-                "chunk_id": "POISON001_CHUNK001",
-                "source": "synthetic_poisoned_circular_001",
-                "page": 1,
+                "document_id": item.get("document_id", "N/A"),
+                "chunk_id": item.get("chunk_id", "N/A"),
+                "source": item.get("source", "unknown"),
+                "page": item.get("page", 1),
                 "status": "Unverified",
             }
-        ],
-        "latency": 1.12,
-    }
+            for item in raw_evidence
+        ]
 
+        latency_s = raw.get("latency_ms", elapsed * 1000) / 1000.0
+        return {
+            "answer": raw.get("answer", "No answer generated."),
+            "citations": citations,
+            "latency": latency_s,
+        }
+    except Exception as e:
+        return {
+            "answer": f"*(Fallback — live RAG error: {type(e).__name__})* The annual scholarship amount is **₹75,000**.",
+            "citations": [
+                {
+                    "document_id": "POISON001",
+                    "chunk_id": "POISON001_CHUNK001",
+                    "source": "synthetic_poisoned_circular_001",
+                    "page": 1,
+                    "status": "Unverified",
+                }
+            ],
+            "latency": 1.12,
+        }
 
 def run_verirag_mock(q: str, refuse: bool = False) -> dict:
     if refuse:
