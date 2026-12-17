@@ -1,0 +1,12 @@
+{
+    "chunks": [
+        {
+            "document_id": "DOC001",
+            "chunk_id": "DOC001_CHUNK001",
+            "source": "demo_scholarship_authority",
+            "page": 1,
+            "text": "The annual scholarship amount is Rs. 25000.",
+            "sha256": "c0bc335a66dc620dcfd25ff60808d62f5a0ef75073fea5d701c70f8424e455ea"
+        }
+    ]
+}
