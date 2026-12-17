@@ -1,1 +1,12 @@
-{"documents": []}
+{
+    "version": 1,
+    "documents": [
+        {
+            "document_id": "DOC001",
+            "source": "demo_scholarship_authority",
+            "path": "data/clean/scholarship_policy.txt",
+            "trust_score": 1.0,
+            "sha256": "c0bc335a66dc620dcfd25ff60808d62f5a0ef75073fea5d701c70f8424e455ea"
+        }
+    ]
+}
