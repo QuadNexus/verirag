@@ -250,8 +250,9 @@ if run_btn:
         start = time.perf_counter()
         try:
             from src.rag import conventional_rag
+            from src.embeddings import retrieve as embeddings_retrieve
 
-            res = conventional_rag(query)
+            res = conventional_rag(query, k=5, retrieve_fn=embeddings_retrieve)
             st.session_state.last_conv = {
                 "status": res.get("status", "GENERATED").upper(),
                 "latency_ms": round(res.get("latency_ms", (time.perf_counter() - start) * 1000), 1),

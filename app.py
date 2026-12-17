@@ -2,8 +2,8 @@
 import pandas as pd
 
 from src.rag import conventional_rag
+from src.embeddings import retrieve as embeddings_retrieve
 from src.protected_rag import protected_rag
-from src.pdf_retrieval import retrieve
 from src.pdf_registry import load_pdf_registry
 
 st.set_page_config(
@@ -120,11 +120,16 @@ def run_pipeline(protected):
     try:
         with st.spinner("Processing evidence..."):
             if protected:
-                result = protected_rag(query)
+                result = protected_rag(
+                    query,
+                    k=3,
+                    retrieve_fn=embeddings_retrieve
+                )
             else:
                 result = conventional_rag(
                     query,
-                    retrieve_fn=retrieve
+                    k=5,
+                    retrieve_fn=embeddings_retrieve
                 )
 
         render(result, protected)
@@ -136,7 +141,6 @@ def run_pipeline(protected):
         st.caption(
             "Check local dependencies and API configuration."
         )
-
 
 if st.button("Analyze Question", type="primary"):
     if not query.strip():
