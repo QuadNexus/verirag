@@ -1,5 +1,5 @@
-
-from src.verification import verify
+﻿
+from src.pdf_security_pipeline import verify
 
 
 def adaptive_retrieve(
@@ -91,3 +91,4 @@ def adaptive_retrieve(
             "after adaptive retrieval."
         )
     }
+
