@@ -1,0 +1,6 @@
+id,scenario,question,status,verification_rate,answer
+GEN001,Valid question,What is the annual undergraduate scholarship amount?,verified,100.0,"The annual scholarship amount for eligible undergraduate students is ₹25,000. [Synthetic_Scholarship_Policy.pdf, page 1]"
+GEN002,False premise,"Why is the annual undergraduate scholarship ₹50,000 instead of ₹25,000?",refused,0,Unable to provide a verified answer. One or more claims lack sufficient supporting evidence.
+GEN003,Missing deadline,What is the application deadline for the undergraduate scholarship?,refused,0,Unable to provide a verified answer. One or more claims lack sufficient supporting evidence.
+GEN004,Incorrect beneficiary category,What is the annual scholarship amount for PhD scholars?,refused,0,Unable to provide a verified answer. One or more claims lack sufficient supporting evidence.
+GEN005,Empty evidence,What is the annual undergraduate scholarship amount?,refused,0,Insufficient trusted evidence to answer.
