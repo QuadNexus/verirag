@@ -334,7 +334,7 @@ def get_retriever_for_kb(kb_choice: str):
         if "Poisoned" in kb_choice and hasattr(emb, "retrieve_poisoned"):
             return emb.retrieve_poisoned, "Poisoned KB (retrieve_poisoned)"
         if "Clean" in kb_choice and hasattr(emb, "retrieve_clean"):
-            return emb.retrieve_clean, "Clean KB (retrieve_clean)"
+            return emb.retrieve, "Clean KB (Auto-initialized)"
         return emb.retrieve, "Live KB (embeddings.retrieve)"
     except Exception:
         return None, "Unavailable"
@@ -432,7 +432,7 @@ with tab_rag:
     with c_mode:
         run_mode = st.selectbox(
             "Execution Mode",
-            ["Side-by-Side (Parallel)", "VeriRAG Protected Only", "Conventional RAG Only"],
+            ["Side-by-Side (Sequential)", "VeriRAG Protected Only", "Conventional RAG Only"],
         )
     with c_btn:
         st.markdown("<div style='height:27px;'></div>", unsafe_allow_html=True)
@@ -453,8 +453,8 @@ with tab_rag:
                 from src.protected_rag import protected_rag
                 from src.rag import conventional_rag
 
-                want_conv = run_mode in ("Side-by-Side (Parallel)", "Conventional RAG Only")
-                want_prot = run_mode in ("Side-by-Side (Parallel)", "VeriRAG Protected Only")
+                want_conv = run_mode in ("Side-by-Side (Sequential)", "Conventional RAG Only")
+                want_prot = run_mode in ("Side-by-Side (Sequential)", "VeriRAG Protected Only")
 
                 def _exec_conv():
                     return conventional_rag(query, k=5, retrieve_fn=retrieve_fn)
@@ -463,12 +463,12 @@ with tab_rag:
                     return protected_rag(query, k=3, retrieve_fn=retrieve_fn)
 
                 spinner_label = (
-                    "Running Conventional RAG & VeriRAG Protected in parallel..."
+                    "Running Conventional RAG & VeriRAG Protected sequentially..."
                     if (want_conv and want_prot)
                     else ("Running VeriRAG Protected (Stage 1 + Stage 2)..." if want_prot else "Running Conventional RAG...")
                 )
                 with st.spinner(spinner_label):
-                    with ThreadPoolExecutor(max_workers=2) as pool:
+                    with ThreadPoolExecutor(max_workers=1) as pool:
                         f_conv = pool.submit(_exec_conv) if want_conv else None
                         f_prot = pool.submit(_exec_prot) if want_prot else None
 
@@ -596,7 +596,7 @@ with tab_rag:
                         with st.expander("Adaptive Retrieval Trace"):
                             st.dataframe(pd.DataFrame(prot_res["attempts"]), use_container_width=True, hide_index=True)
     else:
-        st.info("Pick a quick-demo query above (or type your own) and click **Analyze** to run Conventional RAG vs. VeriRAG Protected in parallel.")
+        st.info("Pick a quick-demo query above (or type your own) and click **Analyze** to run Conventional RAG vs. VeriRAG Protected sequentially.")
 
 # =============================================================================
 # TAB 2: SECURITY OPERATIONS CENTRE — SOC
