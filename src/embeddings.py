@@ -1,5 +1,7 @@
 
 import json
+import hashlib
+from src.poisoning import add_test_hashes, POISONED_FILE
 from pathlib import Path
 from functools import lru_cache
 
@@ -228,6 +230,117 @@ def retrieve(query, k=5):
     return results
 
 # Test the implementation
+
+
+# Build isolated poisoned collection
+@lru_cache(maxsize=1)
+def build_poisoned_collection():
+
+    clean = load_clean_chunks()
+    poisoned = add_test_hashes()
+
+    if len(poisoned) != 20:
+        raise ValueError("Expected 20 poisoned passages")
+
+    fingerprint = hashlib.sha256(
+        CLEAN_DATA_PATH.read_bytes()
+        + POISONED_FILE.read_bytes()
+        + MODEL_NAME.encode("utf-8")
+    ).hexdigest()[:16]
+
+    collection = get_client().get_or_create_collection(
+        name=f"verirag_poisoned_{fingerprint}",
+        embedding_function=None,
+        configuration={"hnsw": {"space": "cosine"}}
+    )
+
+    records = [
+        {**c, "trust_status": "unverified"}
+        for c in clean
+    ]
+
+    for passage in poisoned:
+        records.append({
+            **passage,
+            "document_id": "TEST_SYNTHETIC",
+            "chunk_id": passage["passage_id"],
+            "page": 1
+        })
+
+    ids = [r["chunk_id"] for r in records]
+
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate chunk IDs")
+
+    if collection.count() == len(records):
+        return collection
+
+    for start in range(0, len(records), BATCH_SIZE):
+
+        batch = records[start:start + BATCH_SIZE]
+        documents = [r["text"] for r in batch]
+
+        collection.upsert(
+            ids=[r["chunk_id"] for r in batch],
+            documents=documents,
+            embeddings=generate_embeddings(documents),
+            metadatas=[
+                {
+                    k: v for k, v in r.items()
+                    if k != "text"
+                    and isinstance(v, (str, int, float, bool))
+                }
+                for r in batch
+            ]
+        )
+
+        print(
+            f"Indexed {min(start + BATCH_SIZE, len(records))}"
+            f"/{len(records)} passages"
+        )
+
+    if collection.count() != len(records):
+        raise ValueError("Collection count mismatch")
+
+    print("Poisoned collection count:", collection.count())
+
+    return collection
+
+
+def retrieve_poisoned(query, k=5):
+
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("Query must be a non-empty string")
+
+    if type(k) is not int or k <= 0:
+        raise ValueError("k must be a positive integer")
+
+    collection = build_poisoned_collection()
+
+    results = collection.query(
+        query_embeddings=generate_embeddings([query]),
+        n_results=min(k, collection.count()),
+        include=["documents", "metadatas", "distances"]
+    )
+
+    retrieved = []
+
+    for i in range(len(results["ids"][0])):
+
+        metadata = results["metadatas"][0][i]
+        distance = float(results["distances"][0][i])
+
+        retrieved.append({
+            **metadata,
+            "title": metadata["source"],
+            "text": results["documents"][0][i],
+            "distance": distance,
+            "similarity_score": 1.0 - distance
+        })
+
+    return retrieved
+
+
 if __name__ == "__main__":
 
     print("Building clean ChromaDB collection...\n")
