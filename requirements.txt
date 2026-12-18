@@ -9,4 +9,5 @@ python-dotenv
 pytest
 torch
 transformers
-sentencepiecescikit-learn
+sentencepiece
+scikit-learn
