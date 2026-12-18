@@ -91,10 +91,17 @@ temp/
 
 # Streamlit secrets
 .streamlit/secrets.toml
-
 # Generated runtime results
 results/runtime/
 results/quarantine_log.json
+
+# Local ChromaDB storage
+.chroma_windows/
+
+# Local backup files
+*.bak
+app_mock_backup.py
+update_soc.py
 
 # Keep project documentation and evaluation files
 !README.md
