@@ -1,4 +1,4 @@
-
+﻿
 from src.verification import verify
 
 
@@ -8,7 +8,8 @@ def adaptive_retrieve(
     initial_k=3,
     max_k=10,
     step=3,
-    min_verified=1
+    min_verified=1,
+    verify_fn=verify
 ):
     """Expand retrieval until verified evidence is found."""
 
@@ -47,7 +48,7 @@ def adaptive_retrieve(
                 seen.add(identity)
                 new_passages.append(passage)
 
-        result = verify(query, new_passages)
+        result = verify_fn(query, new_passages)
 
         accepted.extend(result["accepted"])
         rejected.extend(result["rejected"])
@@ -91,3 +92,6 @@ def adaptive_retrieve(
             "after adaptive retrieval."
         )
     }
+
+
+
